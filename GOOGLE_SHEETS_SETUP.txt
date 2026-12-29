@@ -1,0 +1,44 @@
+SRI ABIMANYU PORTFOLIO - GOOGLE SHEETS BACKEND
+
+FILES
+- script.js: portfolio frontend contact form integration
+- GoogleAppsScript/Code.gs: complete Apps Script backend
+
+GOOGLE SHEET SETUP
+1. Open the Google Spreadsheet that should store contact messages.
+2. Rename its tab to Contacts (or let the script create it).
+3. Open Extensions > Apps Script FROM THAT SPREADSHEET.
+4. Replace the editor contents with GoogleAppsScript/Code.gs and Save.
+
+IMPORTANT: FIXING THE 401 UNAUTHORIZED ERROR
+A 401 is caused by Google rejecting the deployed web app. Changing JavaScript
+alone cannot fix it. Check the deployment permissions:
+1. In Apps Script click Deploy > Manage deployments.
+2. Select the Web app deployment and click Edit (pencil).
+3. For Version choose New version.
+4. Set Execute as: Me (your Google account).
+5. Set Who has access: Anyone.
+6. Click Deploy and complete Google's authorization prompts.
+7. Copy the Web app URL ending in /exec.
+8. If the URL changed, replace GOOGLE_SCRIPT_URL in script.js with the new URL.
+9. Save script.js, commit it to GitHub, and wait for Vercel to redeploy.
+
+IF "ANYONE" IS NOT AVAILABLE
+Your Google Workspace administrator may block public Apps Script web apps.
+Use a personal Google account or ask the administrator to allow public access.
+
+TEST
+1. Open the /exec URL in a private/incognito window while signed out.
+2. It should show: "Sri Abimanyu Portfolio API is running..."
+3. Submit a test message from the portfolio.
+4. Check the Contacts sheet for a new row.
+
+BROWSER LIMITATION
+The frontend uses fetch(..., mode: "no-cors") to avoid browser CORS restrictions.
+The browser cannot read Google's response in this mode, so the success toast
+cannot independently verify the spreadsheet write. Always confirm by checking
+the Contacts sheet. Do not treat a no-cors response as proof of storage.
+
+SECURITY
+The deployment URL is public. Do not store passwords, API keys, or private
+information in this frontend. Add stronger spam protection before production use.
